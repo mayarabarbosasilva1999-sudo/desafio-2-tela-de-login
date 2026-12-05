@@ -1,0 +1,388 @@
+:root {
+  /* Brand Colors */
+  --brand-light: #F67841;
+  --brand-mid: #F3541C;
+  --brand-dark: #E43A12;
+  --brand-blue: #2135A6;
+
+  /* Text Colors */
+  --text-primary: #292524;
+  --text-secondary: #57534E;
+  --text-tertiary: #8F8881;
+  --text-highlight: #E43A12;
+
+  /* Surface Colors */
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #FEE7D6;
+  --surface-disabled: #E7E5E4;
+
+  /* Stroke Colors */
+  --stroke-default: #D6D3D1;
+  --stroke-highlight: #F3541C;
+
+  /* Semantic Colors */
+  --semantic-error: #DC2626;
+  --semantic-success: #15803D;
+  --semantic-success-bg: #DCFCE7;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--surface-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layout principal dividido em duas colunas */
+.page-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Coluna do Formulário */
+.form-column {
+  background-color: var(--surface-primary);
+  display: flex;
+  justify-content: center;
+  padding: 64px 48px;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 528px;
+}
+
+.form-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.form-header p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Seção do formulário */
+.form-section {
+  border: none;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-section legend {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+/* Campos e rótulos */
+.field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-group label {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.field-group input,
+.field-group select {
+  width: 100%;
+  height: 48px;
+  padding: 12px 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-primary);
+  background-color: var(--surface-primary);
+  border: 1px solid var(--stroke-default);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-group input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  border-color: var(--stroke-highlight);
+  box-shadow: 0 0 0 3px var(--surface-secondary);
+}
+
+/* Select customizado */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 44px;
+  background-image: url('../assets/icons/chevron-down.svg');
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 20px 20px;
+  cursor: pointer;
+}
+
+/* Estado de erro de validação */
+.field-group.has-error input,
+.field-group.has-error select {
+  border: 1.5px solid var(--semantic-error);
+}
+
+.field-group.has-error input:focus {
+  border-color: var(--semantic-error);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.error-message {
+  display: none;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--semantic-error);
+}
+
+.field-group.has-error .error-message {
+  display: block;
+}
+
+/* Termos e Condições */
+.terms-group {
+  margin-top: 36px;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-container input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkmark {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: 1.5px solid var(--stroke-default);
+  border-radius: 5px;
+  background-color: var(--surface-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.checkbox-container input[type="checkbox"]:focus-visible + .checkmark {
+  border-color: var(--stroke-highlight);
+  box-shadow: 0 0 0 3px var(--surface-secondary);
+}
+
+.checkbox-container input[type="checkbox"]:checked + .checkmark {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+  background-image: url('../assets/icons/check.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 13px 13px;
+}
+
+.terms-text {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.terms-link {
+  color: var(--text-highlight);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.terms-link:hover {
+  text-decoration: underline;
+}
+
+/* Botões de ação */
+.form-actions {
+  margin-top: 40px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-cancel {
+  background-color: var(--surface-primary);
+  border: 1px solid var(--brand-dark);
+  color: var(--text-highlight);
+}
+
+.btn-cancel:hover {
+  background-color: var(--surface-secondary);
+}
+
+.btn-submit {
+  background-color: var(--brand-dark);
+  border: 1px solid var(--brand-dark);
+  color: var(--surface-primary);
+}
+
+.btn-submit:hover {
+  background-color: var(--brand-mid);
+  border-color: var(--brand-mid);
+}
+
+/* Feedback de envio */
+.form-feedback {
+  margin-top: 24px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.form-feedback.is-success {
+  background-color: var(--semantic-success-bg);
+  color: var(--semantic-success);
+  border: 1px solid #86EFAC;
+}
+
+/* Coluna Direita (Ilustração + Rodapé de Logos) */
+.brand-column {
+  background-color: var(--brand-blue);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+}
+
+.brand-content {
+  width: 100%;
+  height: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.illustration-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.main-illustration {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  object-fit: contain;
+}
+
+.brand-footer {
+  padding-top: 16px;
+  padding-bottom: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.brand-logo {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Responsividade Mobile / Tablet */
+@media (max-width: 960px) {
+  .page-container {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-column {
+    position: static;
+    height: auto;
+    order: -1;
+    padding: 36px 24px 32px;
+  }
+
+  .brand-content {
+    gap: 24px;
+  }
+
+  .main-illustration {
+    max-width: 300px;
+  }
+
+  .form-column {
+    padding: 40px 24px 56px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
